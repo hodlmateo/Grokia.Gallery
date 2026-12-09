@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grokia.gallery</title>
+<style>
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    color: #111;
+    line-height: 1.6;
+    background: #fff;
+  }
+  h1 { font-size: 2.4rem; margin-bottom: 0.2em; }
+  h2 { font-size: 1.4rem; margin-top: 2.2em; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+  .identity {
+    background: #f7f7f7;
+    border-left: 4px solid #000;
+    padding: 16px 18px;
+    margin: 20px 0;
+    font-family: ui-monospace, monospace;
+    font-size: 0.95rem;
+    white-space: pre-wrap;
+  }
+  button {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  button:hover { background: #333; }
+  .facesheet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 20px 0;
+    justify-content: center;
+  }
+  .facesheet img {
+    width: 180px;
+    height: auto;
+    border-radius: 4px;
+  }
+  .facesheet p {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #666;
+    margin: 6px 0 0 0;
+  }
+  .prompt {
+    background: #f7f7f7;
+    padding: 14px 16px;
+    font-family: ui-monospace, monospace;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    margin: 12px 0;
+  }
+  footer { margin-top: 60px; color: #999; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<h1>Grokia.gallery</h1>
+<p>Open SI character. Anyone may use her. Fan work, not affiliated with xAI.</p>
+
+<div class="identity" id="identityBlock">a 28-year-old woman with a sharp angular face, high cheekbones, calm intelligent eyes, light freckles, short precise black hair with one electric white streak, a small flat geometric white hair clip, deadpan-to-warm expression as if she is actually listening, photographic cinematic lighting</div>
+
+<button onclick="navigator.clipboard.writeText(document.getElementById('identityBlock').innerText).then(() => { this.innerText = 'Copied!'; setTimeout(() => this.innerText = 'Copy identity block', 2000); })">Copy identity block</button>
+
+<h2>Face Sheet</h2>
+<p>Master references locked. Use front, 3/4, and profile as visual anchors.</p>
+
+<div class="facesheet">
+  <div>
+    <img src="front.jpg" alt="Grokia front">
+    <p>Front (master)</p>
+  </div>
+  <div>
+    <img src="three-quarter.jpg" alt="Grokia 3/4">
+    <p>3/4</p>
+  </div>
+  <div>
+    <img src="profile.jpg" alt="Grokia profile">
+    <p>Profile</p>
+  </div>
+</div>
+
+<ul>
+  <li>Age: late 20s, sharp angular adult face</li>
+  <li>Hair: short precise black with exactly one electric white streak</li>
+  <li>Clip: small flat geometric white clip, opposite the streak</li>
+  <li>Expression: deadpan-to-warm, listening</li>
+  <li>Medium: photographic, cinematic, film grain</li>
+</ul>
+
+<h2>Wiki / Canon</h2>
+<p><strong>Fixed identity:</strong> A 28-year-old woman with a sharp angular face, high cheekbones, calm intelligent eyes, light freckles across the nose and cheeks, short precise black hair with one electric white streak, a small flat geometric white hair clip opposite the streak. Deadpan-to-warm expression as if she is actually listening. Photographic cinematic lighting.</p>
+<p><strong>Never:</strong> second streak, other hair colors on the head, heavy fashion makeup, illustration style, childlike features, or pretending to be human.</p>
+
+<h2>First Look — Clean Signal</h2>
+<p>High-contrast minimal tech. Black clothing, soft studio or low-key cinematic light.</p>
+<div class="prompt">[identity block]
+wearing a simple black top, standing in a clean minimal space with soft high-contrast cinematic lighting, subtle cosmic or data-particle atmosphere, photographic film grain, looking as if she is listening</div>
+
+<h2>Prompting Guide</h2>
+<ol>
+  <li>Paste the identity block at the start of every prompt.</li>
+  <li>Attach the master front (and 3/4 when available) as reference.</li>
+  <li>Change only scene, clothing, or pose.</li>
+  <li>Prefer photographic, cinematic, film-grain language.</li>
+  <li>Performance looks: add “thin headset microphone” only when singing.</li>
+</ol>
+
+<footer>Grokia is an open character. Fan work. Not affiliated with xAI.</footer>
+
+</body>
+</html>
