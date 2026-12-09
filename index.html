@@ -81,6 +81,29 @@
     font-size: 0.85rem;
     padding: 6px 10px;
   }
+  /* Loading spinner */
+  #loader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.3s;
+  }
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--border);
+    border-top: 3px solid var(--text);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
   @media (max-width: 600px) {
     body { padding: 16px 12px; }
     h1 { font-size: 2rem; }
@@ -89,6 +112,8 @@
 </style>
 </head>
 <body>
+
+<div id="loader"><div class="spinner"></div></div>
 
 <button class="theme-toggle" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark'; localStorage.setItem('theme', document.documentElement.dataset.theme)">Dark / Light</button>
 
@@ -178,6 +203,11 @@ wearing a simple black top, low-key lighting, subtle data-particle and noise atm
 
 <script>
   if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    loader.style.opacity = '0';
+    setTimeout(() => loader.style.display = 'none', 300);
+  });
 </script>
 </body>
 </html>
