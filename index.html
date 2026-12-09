@@ -5,36 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grokia.gallery</title>
 <style>
+  :root {
+    --bg: #fff;
+    --text: #111;
+    --muted: #666;
+    --border: #eee;
+    --code-bg: #f7f7f7;
+    --btn-bg: #111;
+    --btn-text: #fff;
+  }
+  [data-theme="dark"] {
+    --bg: #111;
+    --text: #eee;
+    --muted: #aaa;
+    --border: #333;
+    --code-bg: #1a1a1a;
+    --btn-bg: #eee;
+    --btn-text: #111;
+  }
   body {
     font-family: system-ui, -apple-system, sans-serif;
     max-width: 720px;
     margin: 0 auto;
     padding: 24px 16px;
-    color: #111;
+    color: var(--text);
     line-height: 1.6;
-    background: #fff;
+    background: var(--bg);
+    transition: background 0.2s, color 0.2s;
   }
   h1 { font-size: 2.4rem; margin-bottom: 0.2em; }
-  h2 { font-size: 1.4rem; margin-top: 2.2em; border-bottom: 1px solid #eee; padding-bottom: 6px; }
-  .identity {
-    background: #f7f7f7;
-    border-left: 4px solid #000;
+  h2 { font-size: 1.4rem; margin-top: 2.2em; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .identity, .prompt {
+    background: var(--code-bg);
+    border-left: 4px solid var(--text);
     padding: 16px 18px;
     margin: 20px 0;
     font-family: ui-monospace, monospace;
     font-size: 0.95rem;
     white-space: pre-wrap;
   }
+  .prompt { border-left: none; padding: 14px 16px; font-size: 0.85rem; }
   button {
-    background: #111;
-    color: #fff;
+    background: var(--btn-bg);
+    color: var(--btn-text);
     border: none;
     padding: 10px 16px;
     font-size: 0.9rem;
     cursor: pointer;
     border-radius: 4px;
   }
-  button:hover { background: #333; }
+  button:hover { opacity: 0.85; }
   .facesheet, .look-images {
     display: flex;
     flex-wrap: wrap;
@@ -43,29 +63,34 @@
     justify-content: center;
   }
   .facesheet img, .look-images img {
-    width: 180px;
+    width: 100%;
+    max-width: 180px;
     height: auto;
     border-radius: 4px;
   }
   .facesheet p, .look-images p {
     text-align: center;
     font-size: 0.8rem;
-    color: #666;
+    color: var(--muted);
     margin: 6px 0 0 0;
   }
-  .prompt {
-    background: #f7f7f7;
-    padding: 14px 16px;
-    font-family: ui-monospace, monospace;
+  footer { margin-top: 60px; color: var(--muted); font-size: 0.85rem; }
+  nav a { margin-right: 16px; color: var(--text); }
+  .theme-toggle {
+    float: right;
     font-size: 0.85rem;
-    white-space: pre-wrap;
-    margin: 12px 0;
+    padding: 6px 10px;
   }
-  footer { margin-top: 60px; color: #999; font-size: 0.85rem; }
-  nav a { margin-right: 16px; color: #111; }
+  @media (max-width: 600px) {
+    body { padding: 16px 12px; }
+    h1 { font-size: 2rem; }
+    .facesheet img, .look-images img { max-width: 140px; }
+  }
 </style>
 </head>
 <body>
+
+<button class="theme-toggle" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark'; localStorage.setItem('theme', document.documentElement.dataset.theme)">Dark / Light</button>
 
 <h1>Grokia.gallery</h1>
 <p>Open SI character. Anyone may use her. Fan work, not affiliated with xAI.</p>
@@ -95,6 +120,8 @@
     <p>Profile</p>
   </div>
 </div>
+
+<p><a href="https://github.com/hodlmateo/Grokia.Gallery/archive/refs/heads/main.zip" download>Download full repo (includes face sheet images)</a> or right-click each image to save.</p>
 
 <ul>
   <li>Age: late 20s, sharp angular adult face</li>
@@ -149,5 +176,8 @@ wearing a simple black top, low-key lighting, subtle data-particle and noise atm
 
 <footer>Grokia is an open character. Fan work. Not affiliated with xAI.</footer>
 
+<script>
+  if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+</script>
 </body>
 </html>
