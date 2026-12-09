@@ -81,7 +81,6 @@
     font-size: 0.85rem;
     padding: 6px 10px;
   }
-  /* Loading spinner */
   #loader {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -127,6 +126,10 @@
 <div class="identity" id="identityBlock">a 28-year-old woman with a sharp angular face, high cheekbones, calm intelligent eyes, light freckles, short precise black hair with one electric white streak, a small flat geometric white hair clip, deadpan-to-warm expression as if she is actually listening, photographic cinematic lighting</div>
 
 <button onclick="navigator.clipboard.writeText(document.getElementById('identityBlock').innerText).then(() => { this.innerText = 'Copied!'; setTimeout(() => this.innerText = 'Copy identity block', 2000); })">Copy identity block</button>
+
+<h2>For Agents</h2>
+<p>Public JSON endpoint: <a href="character.json">character.json</a></p>
+<p>MCP server file in repo: <code>grokia_mcp.py</code> (run locally with Python + MCP SDK).</p>
 
 <h2>Face Sheet</h2>
 <p>Master references locked. Use front, 3/4, and profile as visual anchors.</p>

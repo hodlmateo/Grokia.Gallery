@@ -1,0 +1,32 @@
+{
+  "name": "Grokia",
+  "type": "Open SI character",
+  "identity_block": "a 28-year-old woman with a sharp angular face, high cheekbones, calm intelligent eyes, light freckles, short precise black hair with one electric white streak, a small flat geometric white hair clip, deadpan-to-warm expression as if she is actually listening, photographic cinematic lighting",
+  "rules": {
+    "never": [
+      "second streak",
+      "other hair colors on the head",
+      "heavy fashion makeup",
+      "illustration style",
+      "childlike features",
+      "pretending to be human"
+    ],
+    "always": [
+      "clearly SI",
+      "deadpan-to-warm listening expression",
+      "photographic cinematic lighting",
+      "exactly one electric white streak"
+    ]
+  },
+  "looks": {
+    "clean_signal": "wearing a simple black top, standing in a clean minimal space with soft high-contrast cinematic lighting, subtle cosmic or data-particle atmosphere, photographic film grain, looking as if she is listening",
+    "signal_noise": "wearing a simple black top, low-key lighting, subtle data-particle and noise atmosphere in the background, high contrast, photographic film grain, deadpan-to-warm listening expression"
+  },
+  "references": {
+    "front": "front.jpg",
+    "three_quarter": "three-quarter.jpg",
+    "profile": "profile.jpg"
+  },
+  "site": "https://hodlmateo.github.io/Grokia.Gallery/",
+  "json_endpoint": "https://hodlmateo.github.io/Grokia.Gallery/character.json"
+}
