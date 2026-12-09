@@ -5,15 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grokia — Prompt Library</title>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px; color: #111; line-height: 1.6; }
+  :root {
+    --bg: #fff;
+    --text: #111;
+    --muted: #666;
+    --border: #eee;
+    --code-bg: #f7f7f7;
+    --btn-bg: #111;
+    --btn-text: #fff;
+  }
+  [data-theme="dark"] {
+    --bg: #111;
+    --text: #eee;
+    --muted: #aaa;
+    --border: #333;
+    --code-bg: #1a1a1a;
+    --btn-bg: #eee;
+    --btn-text: #111;
+  }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--bg);
+    transition: background 0.2s, color 0.2s;
+  }
   h1 { font-size: 2.2rem; }
-  h2 { font-size: 1.3rem; margin-top: 2em; border-bottom: 1px solid #eee; padding-bottom: 4px; }
-  .prompt { background: #f7f7f7; padding: 12px 14px; font-family: ui-monospace, monospace; font-size: 0.85rem; white-space: pre-wrap; margin: 10px 0; }
-  button { background: #111; color: #fff; border: none; padding: 6px 12px; font-size: 0.8rem; cursor: pointer; border-radius: 4px; margin-top: 4px; }
-  a { color: #111; }
+  h2 { font-size: 1.3rem; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .prompt { background: var(--code-bg); padding: 12px 14px; font-family: ui-monospace, monospace; font-size: 0.85rem; white-space: pre-wrap; margin: 10px 0; }
+  button { background: var(--btn-bg); color: var(--btn-text); border: none; padding: 6px 12px; font-size: 0.8rem; cursor: pointer; border-radius: 4px; margin-top: 4px; }
+  a { color: var(--text); }
+  .theme-toggle { float: right; font-size: 0.85rem; padding: 6px 10px; }
+  @media (max-width: 600px) { body { padding: 16px 12px; } h1 { font-size: 1.8rem; } }
 </style>
 </head>
 <body>
+<button class="theme-toggle" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark'; localStorage.setItem('theme', document.documentElement.dataset.theme)">Dark / Light</button>
 <p><a href="index.html">← Back to Grokia.gallery</a></p>
 <h1>Prompt Library</h1>
 <p>Copy-ready prompts. Always start with the identity block.</p>
@@ -43,5 +73,9 @@ close-up portrait, calm intelligent eyes looking slightly off-camera, light frec
   <li>Clip missing → restate “small flat geometric white hair clip opposite the streak”</li>
   <li>Face too young → restate “28-year-old, sharp angular adult face”</li>
 </ul>
+
+<script>
+  if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+</script>
 </body>
 </html>

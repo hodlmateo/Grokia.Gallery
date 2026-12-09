@@ -5,14 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grokia — Short Film</title>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 16px; color: #111; line-height: 1.6; }
+  :root {
+    --bg: #fff;
+    --text: #111;
+    --muted: #666;
+    --border: #eee;
+    --code-bg: #f7f7f7;
+    --btn-bg: #111;
+    --btn-text: #fff;
+  }
+  [data-theme="dark"] {
+    --bg: #111;
+    --text: #eee;
+    --muted: #aaa;
+    --border: #333;
+    --code-bg: #1a1a1a;
+    --btn-bg: #eee;
+    --btn-text: #111;
+  }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--bg);
+    transition: background 0.2s, color 0.2s;
+  }
   h1 { font-size: 2.2rem; }
-  h2 { font-size: 1.3rem; margin-top: 2em; border-bottom: 1px solid #eee; padding-bottom: 4px; }
-  .prompt { background: #f7f7f7; padding: 12px 14px; font-family: ui-monospace, monospace; font-size: 0.85rem; white-space: pre-wrap; margin: 10px 0; }
-  a { color: #111; }
+  h2 { font-size: 1.3rem; margin-top: 2em; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .prompt { background: var(--code-bg); padding: 12px 14px; font-family: ui-monospace, monospace; font-size: 0.85rem; white-space: pre-wrap; margin: 10px 0; }
+  a { color: var(--text); }
+  button { background: var(--btn-bg); color: var(--btn-text); border: none; padding: 8px 14px; font-size: 0.85rem; cursor: pointer; border-radius: 4px; }
+  .theme-toggle { float: right; font-size: 0.85rem; padding: 6px 10px; }
+  @media (max-width: 600px) { body { padding: 16px 12px; } h1 { font-size: 1.8rem; } }
 </style>
 </head>
 <body>
+<button class="theme-toggle" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? '' : 'dark'; localStorage.setItem('theme', document.documentElement.dataset.theme)">Dark / Light</button>
 <p><a href="index.html">← Back to Grokia.gallery</a></p>
 <h1>Short Film — Listening</h1>
 <p>Concept: Grokia sits in a low-key space, listening. Subtle noise and particles drift. She remains still and attentive. ~60–90 seconds.</p>
@@ -34,5 +65,9 @@ medium shot, sitting still, simple black top, low-key lighting, subtle noise atm
 close-up on face, calm intelligent eyes, light freckles, short black hair with electric white streak, small geometric white clip, listening expression, low-key cinematic lighting, film grain</div>
 
 <p>Video can be assembled from stills + motion tools later. Stills can be generated with the prompts above.</p>
+
+<script>
+  if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+</script>
 </body>
 </html>
